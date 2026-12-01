@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MealMitra | Nutrition Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body data-page="dashboard">
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="MealMitra home">
+      <span class="brand-mark" aria-hidden="true">mm</span>
+      <span>MealMitra</span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation" hidden>
+      <a class="active" aria-current="page" href="index.html">Dashboard</a>
+      <a href="meals.html">Meal planner</a>
+      <a href="recommendations.html">Recommendations</a>
+      <button class="nav-logout" id="logout-button" type="button">Log out</button>
+    </nav>
+  </header>
+
+  <main class="page-shell">
+    <section class="login-screen" id="login-screen" aria-labelledby="login-heading">
+      <div class="login-photo-wrap">
+        <img class="login-photo" src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="A colorful vegetarian meal with fresh vegetables">
+        <p class="login-photo-caption">A little more color, every day.</p>
+      </div>
+      <div class="login-form-panel">
+        <p class="eyebrow">MEALMITRA</p>
+        <h1 id="login-heading">Welcome back</h1>
+        <p class="intro-copy">Sign in to explore your vegetarian nutrition dashboard.</p>
+        <form class="demo-login-form" id="demo-login-form">
+          <label for="demo-email">Email</label>
+          <input id="demo-email" name="email" type="email" placeholder="you@example.com" autocomplete="off" required>
+          <label for="demo-password">Password</label>
+          <input id="demo-password" name="password" type="password" placeholder="Enter your password" autocomplete="new-password" required>
+          <button class="button button-green full-button" type="submit">Enter dashboard <span aria-hidden="true">&rarr;</span></button>
+          <p class="login-message" id="login-message" role="status" aria-live="polite"></p>
+        </form>
+        <p class="login-notice">This sign-in is a frontend demonstration only. It doesn't create an account or save your details.</p>
+      </div>
+    </section>
+
+    <div id="dashboard-content" tabindex="-1" hidden>
+    <section class="welcome-row">
+      <div>
+        <p class="eyebrow">A LITTLE MORE COLOR, EVERY DAY</p>
+        <h1>Your meal dashboard</h1>
+        <p class="intro-copy">A simple vegetarian food journal for meals, water, and small everyday goals.</p>
+      </div>
+      <a class="text-link" href="meals.html">Plan today's meals <span aria-hidden="true">&rarr;</span></a>
+    </section>
+
+    <section class="dashboard-grid" aria-label="Daily overview">
+      <article class="feature-panel">
+        <div class="feature-copy">
+          <p class="eyebrow">TODAY'S INSPIRATION</p>
+          <h2>Make vegetables the<br>color in every meal.</h2>
+          <p>Try one familiar favorite and add a different vegetable to it. Small changes count.</p>
+          <a class="button button-light" href="recommendations.html">Find an idea</a>
+        </div>
+        <img class="feature-image" src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="A colorful bowl of vegetables and leafy greens">
+      </article>
+
+      <article class="water-panel">
+        <div class="panel-topline">
+          <p class="eyebrow">WATER CHECK-IN</p>
+          <span class="water-icon" aria-hidden="true">drop</span>
+        </div>
+        <h2><span id="water-count">3</span><span class="water-total"> / 8 glasses</span></h2>
+        <p class="muted-copy">A gentle reminder to take a sip when you can.</p>
+        <div class="water-track" role="progressbar" aria-label="Glasses of water logged" aria-valuemin="0" aria-valuemax="8" aria-valuenow="3" id="water-progress">
+          <span id="water-fill"></span>
+        </div>
+        <div class="water-actions">
+          <button class="button button-outline water-change" type="button" data-change="-1" aria-label="Remove one glass">&minus;</button>
+          <button class="button button-green water-change" type="button" data-change="1">Add a glass <span aria-hidden="true">+</span></button>
+        </div>
+      </article>
+    </section>
+
+    <section class="section-block">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">A SAMPLE DAY</p>
+          <h2>On the menu</h2>
+        </div>
+        <a class="text-link" href="meals.html">See meal planner <span aria-hidden="true">&rarr;</span></a>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Meal</th><th scope="col">Vegetarian dish</th><th scope="col">A little goodness</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Breakfast</th><td>Vegetable poha</td><td>Grains and vegetables</td></tr>
+            <tr><th scope="row">Lunch</th><td>Chana salad with roti</td><td>Chickpeas and fresh greens</td></tr>
+            <tr><th scope="row">Dinner</th><td>Dal, rice, and spinach</td><td>Lentils and leafy vegetables</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small-note">Example meals for a class project. Ingredients and nutrition vary by recipe and portion.</p>
+    </section>
+    </div>
+  </main>
+
+  <footer class="site-footer"><span>MealMitra</span><span>A student nutrition project</span></footer>
+</body>
+</html>

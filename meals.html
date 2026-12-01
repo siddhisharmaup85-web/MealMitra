@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meal Planner | MealMitra</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body data-page="meals">
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="MealMitra home">
+      <span class="brand-mark" aria-hidden="true">mm</span>
+      <span>MealMitra</span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="index.html">Dashboard</a>
+      <a class="active" aria-current="page" href="meals.html">Meal planner</a>
+      <a href="recommendations.html">Recommendations</a>
+    </nav>
+  </header>
+
+  <main class="page-shell">
+    <section class="welcome-row">
+      <div>
+        <p class="eyebrow">GOOD FOOD, YOUR WAY</p>
+        <h1>Plan a colorful plate</h1>
+        <p class="intro-copy">Browse a few vegetarian ideas, or add one of your own to today's list.</p>
+      </div>
+      <a class="text-link" href="index.html">Back to dashboard <span aria-hidden="true">&rarr;</span></a>
+    </section>
+
+    <section class="meal-layout">
+      <div class="meal-browser">
+        <div class="section-heading compact-heading">
+          <div>
+            <p class="eyebrow">THE MEAL LIST</p>
+            <h2>Simple ideas</h2>
+          </div>
+          <span class="item-count" id="meal-count">6 ideas</span>
+        </div>
+        <div class="filter-row" role="group" aria-label="Filter meals by type">
+          <button class="filter-button selected" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter-button" type="button" data-filter="Breakfast" aria-pressed="false">Breakfast</button>
+          <button class="filter-button" type="button" data-filter="Lunch" aria-pressed="false">Lunch</button>
+          <button class="filter-button" type="button" data-filter="Dinner" aria-pressed="false">Dinner</button>
+          <button class="filter-button" type="button" data-filter="Snack" aria-pressed="false">Snack</button>
+        </div>
+        <div class="meal-list" id="meal-list" aria-live="polite">
+          <article class="meal-item"><span class="meal-tag">Breakfast</span><h3>Vegetable poha</h3><p>Flattened rice with peas, carrots, and lemon.</p></article>
+          <article class="meal-item"><span class="meal-tag">Breakfast</span><h3>Besan chilla</h3><p>Savory gram-flour pancakes with chopped vegetables.</p></article>
+          <article class="meal-item"><span class="meal-tag">Lunch</span><h3>Rajma and rice</h3><p>Kidney beans with rice and a side of cucumber.</p></article>
+          <article class="meal-item"><span class="meal-tag">Lunch</span><h3>Chickpea salad</h3><p>Chickpeas, tomato, cucumber, and leafy greens.</p></article>
+          <article class="meal-item"><span class="meal-tag">Dinner</span><h3>Dal and spinach</h3><p>Lentils with spinach, served with rice or roti.</p></article>
+          <article class="meal-item"><span class="meal-tag">Snack</span><h3>Fruit and curd</h3><p>A simple bowl with seasonal fruit and plain curd.</p></article>
+        </div>
+      </div>
+
+      <aside class="form-panel">
+        <p class="eyebrow">ADD YOUR OWN</p>
+        <h2>Another good idea</h2>
+        <p class="muted-copy">Add a vegetarian dish to the list. It stays here until the page is refreshed.</p>
+        <form id="meal-form">
+          <label for="meal-name">Dish name</label>
+          <input id="meal-name" name="meal-name" type="text" maxlength="50" placeholder="e.g. Paneer and peas" required>
+          <label for="meal-type">Meal type</label>
+          <select id="meal-type" name="meal-type" required>
+            <option value="">Choose a meal</option>
+            <option>Breakfast</option><option>Lunch</option><option>Dinner</option><option>Snack</option>
+          </select>
+          <label for="meal-description">What's in it?</label>
+          <textarea id="meal-description" name="meal-description" maxlength="100" rows="3" placeholder="A few ingredients" required></textarea>
+          <button class="button button-green full-button" type="submit">Add to meal list <span aria-hidden="true">+</span></button>
+          <p class="form-message" id="meal-message" role="status" aria-live="polite"></p>
+        </form>
+      </aside>
+    </section>
+    <p class="small-note">These meal ideas are examples, not personalized nutrition advice.</p>
+  </main>
+
+  <footer class="site-footer"><span>MealMitra</span><span>A student nutrition project</span></footer>
+</body>
+</html>

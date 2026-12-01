@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recommendations | MealMitra</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body data-page="recommendations">
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="MealMitra home">
+      <span class="brand-mark" aria-hidden="true">mm</span>
+      <span>MealMitra</span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="index.html">Dashboard</a>
+      <a href="meals.html">Meal planner</a>
+      <a class="active" aria-current="page" href="recommendations.html">Recommendations</a>
+    </nav>
+  </header>
+
+  <main class="page-shell">
+    <section class="welcome-row">
+      <div>
+        <p class="eyebrow">SMALL, PRACTICAL IDEAS</p>
+        <h1>Find your next step</h1>
+        <p class="intro-copy">Choose a general food goal to see a simple vegetarian idea for your day.</p>
+      </div>
+      <a class="text-link" href="meals.html">Browse meal ideas <span aria-hidden="true">&rarr;</span></a>
+    </section>
+
+    <section class="recommendation-layout">
+      <div class="goal-panel">
+        <p class="eyebrow">PICK A GOAL</p>
+        <h2>What would you like to try?</h2>
+        <form id="goal-form" class="goal-form">
+          <label for="goal-choice">Choose one general goal</label>
+          <select id="goal-choice" name="goal-choice">
+            <option value="vegetables">Add more vegetables</option>
+            <option value="protein">Try a vegetarian protein</option>
+            <option value="balance">Build a varied meal</option>
+          </select>
+          <button class="button button-green" type="submit">Show an idea <span aria-hidden="true">&rarr;</span></button>
+        </form>
+        <div class="suggestion-box" id="suggestion-box" aria-live="polite">
+          <span class="suggestion-number" aria-hidden="true">01</span>
+          <div><p class="eyebrow">A SIMPLE SUGGESTION</p><p id="suggestion-text">Add a handful of spinach or peas to a familiar dish, such as dal or pulao.</p></div>
+        </div>
+      </div>
+
+      <aside class="chat-panel">
+        <div class="chat-heading">
+          <div>
+            <p class="eyebrow">PRESET FAQ CHAT</p>
+            <h2>Ask a food question</h2>
+          </div>
+          <span class="chat-status"><span aria-hidden="true"></span> Ready</span>
+        </div>
+        <p class="chat-disclaimer">This is a simple scripted demo. It gives general food ideas, not medical advice.</p>
+        <div class="chat-log" id="chat-log" aria-live="polite" aria-label="Chat messages">
+          <p class="chat-message bot-message">Hello! Ask me for a vegetarian meal idea, vegetable ideas, or plant-based protein examples.</p>
+        </div>
+        <div class="quick-questions" aria-label="Example questions">
+          <button class="question-button" type="button" data-question="What are vegetarian protein sources?">Vegetarian protein?</button>
+          <button class="question-button" type="button" data-question="How can I add more vegetables?">More vegetables?</button>
+          <button class="question-button" type="button" data-question="Give me a simple lunch idea">Lunch idea?</button>
+        </div>
+        <form id="chat-form" class="chat-form">
+          <label class="visually-hidden" for="chat-input">Your question</label>
+          <input id="chat-input" type="text" maxlength="160" placeholder="Type a general food question" autocomplete="off" required>
+          <button class="button button-green" type="submit" aria-label="Send question">Send</button>
+        </form>
+      </aside>
+    </section>
+    <p class="safety-note">For personal health concerns, allergies, symptoms, or dietary needs, ask a qualified healthcare professional. Please don't enter private health details here.</p>
+  </main>
+
+  <footer class="site-footer"><span>MealMitra</span><span>A student nutrition project</span></footer>
+</body>
+</html>
