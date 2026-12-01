@@ -9,6 +9,12 @@ function startDashboardLogin() {
   const demoEmail = "student@example.com";
   const demoPassword = "plate123";
 
+  if (sessionStorage.getItem("mealmitra-dashboard-logged-in") === "true") {
+    loginScreen.hidden = true;
+    dashboardContent.hidden = false;
+    mainNavigation.hidden = false;
+  }
+
   loginForm.addEventListener("submit", function (event) {
     event.preventDefault();
     const enteredEmail = document.getElementById("demo-email").value.trim().toLowerCase();
@@ -21,37 +27,70 @@ function startDashboardLogin() {
     }
 
     loginMessage.textContent = "";
+    sessionStorage.setItem("mealmitra-dashboard-logged-in", "true");
     document.getElementById("login-screen").hidden = true;
     document.getElementById("dashboard-content").hidden = false;
     document.querySelector(".main-nav").hidden = false;
     loginForm.reset();
     dashboardContent.focus();
   });
+}
 
-  document.getElementById("logout-button").addEventListener("click", function () {
-    dashboardContent.hidden = true;
-    loginScreen.hidden = false;
-    mainNavigation.hidden = true;
-    loginMessage.textContent = "";
-    loginForm.reset();
+function startLogout() {
+  const logoutButton = document.getElementById("logout-button");
+  if (!logoutButton) return;
+
+  const isLoggedIn = sessionStorage.getItem("mealmitra-dashboard-logged-in") === "true";
+  if (page !== "dashboard") logoutButton.hidden = !isLoggedIn;
+
+  logoutButton.addEventListener("click", function () {
+    sessionStorage.removeItem("mealmitra-dashboard-logged-in");
+
+    if (page !== "dashboard") {
+      window.location.href = "index.html";
+      return;
+    }
+
+    document.getElementById("dashboard-content").hidden = true;
+    document.getElementById("login-screen").hidden = false;
+    document.querySelector(".main-nav").hidden = true;
+    document.getElementById("login-message").textContent = "";
+    document.getElementById("demo-login-form").reset();
     document.getElementById("demo-email").focus();
   });
 }
 
 function startWaterTracker() {
   const countDisplay = document.getElementById("water-count");
+  const volumeDisplay = document.getElementById("water-volume");
   const progressBar = document.getElementById("water-progress");
   const fill = document.getElementById("water-fill");
+  const targetGlasses = Number(progressBar.getAttribute("aria-valuemax"));
+  const millilitersPerGlass = 250;
   let glasses = 3;
+
+  function updateWaterTracker() {
+    const totalMilliliters = glasses * millilitersPerGlass;
+    const totalLiters = Number((totalMilliliters / 1000).toFixed(2));
+    const progressGlasses = Math.min(glasses, targetGlasses);
+
+    countDisplay.textContent = glasses;
+    volumeDisplay.textContent = totalMilliliters + " ml (" + totalLiters + " litres)";
+    progressBar.setAttribute("aria-valuenow", progressGlasses);
+    progressBar.setAttribute(
+      "aria-valuetext",
+      glasses + " glasses logged; " + totalMilliliters + " milliliters (" + totalLiters + " liters)"
+    );
+    fill.style.width = (progressGlasses / targetGlasses * 100) + "%";
+  }
+
+  updateWaterTracker();
 
   document.querySelectorAll(".water-change").forEach(function (button) {
     button.addEventListener("click", function () {
       glasses += Number(button.dataset.change);
       if (glasses < 0) glasses = 0;
-      if (glasses > 8) glasses = 8;
-      countDisplay.textContent = glasses;
-      progressBar.setAttribute("aria-valuenow", glasses);
-      fill.style.width = (glasses / 8 * 100) + "%";
+      updateWaterTracker();
     });
   });
 }
@@ -215,3 +254,4 @@ if (page === "dashboard") {
 }
 if (page === "meals") startMealPlanner();
 if (page === "recommendations") startRecommendations();
+startLogout();
